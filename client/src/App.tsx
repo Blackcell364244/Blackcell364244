@@ -1,0 +1,46 @@
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import NotFound from "@/pages/NotFound";
+import { Route, Switch } from "wouter";
+import ErrorBoundary from "./components/ErrorBoundary";
+import { ThemeProvider } from "./contexts/ThemeContext";
+import Home from "./pages/Home";
+import Ecosystem from "./pages/Ecosystem";
+import Tokenomics from "./pages/Tokenomics";
+import Roadmap from "./pages/Roadmap";
+
+/**
+ * Blackcell - Crypto Project
+ * Design: Minimalist Brutalism with Geometric Precision
+ * Color: Pure Black & White
+ * Typography: Courier Prime (display) + IBM Plex Sans (body)
+ */
+
+function Router() {
+  return (
+    <Switch>
+      <Route path={"/"} component={Home} />
+      <Route path={"/ecosystem"} component={Ecosystem} />
+      <Route path={"/tokenomics"} component={Tokenomics} />
+      <Route path={"/roadmap"} component={Roadmap} />
+      <Route path={"/404"} component={NotFound} />
+      {/* Final fallback route */}
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function App() {
+  return (
+    <ErrorBoundary>
+      <ThemeProvider defaultTheme="light">
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
+  );
+}
+
+export default App;
